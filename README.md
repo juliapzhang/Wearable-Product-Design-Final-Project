@@ -1,2 +1,1 @@
-# Portfolio
-Portfolio for art, design, and music.
+Portfolio page for my Wearable Product Design Final Project
