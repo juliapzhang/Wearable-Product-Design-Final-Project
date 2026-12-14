@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denim &amp; Leather Laptop Bag | Wearable Product Design</title>
+<meta name="description" content="A wearable product design project: a roomy, padded denim and leather shoulder bag built to carry a large engineering laptop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --denim: #dfe7ef;
+    --denim-deep: #c4d1e0;
+    --indigo: #1c2842;
+    --leather: #a31f2e;
+    --lining: #f3b3c8;
+    --stitch: #f6e7b4;
+    --paper: #f4f7fa;
+    --ink: #1c2842;
+    --ink-soft: #46526b;
+    --head: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--leather); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, .zoom:focus-visible {
+    outline: 3px solid var(--leather);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Top nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(244,247,250,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px dashed var(--denim-deep);
+  }
+  .nav .wrap { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; padding: .7rem 0; flex-wrap: wrap; }
+  .nav strong { font-family: var(--head); font-size: 1.05rem; }
+  .nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav a { font-family: var(--head); font-weight: 500; font-size: .95rem; color: var(--indigo); text-decoration: none; }
+  .nav a:hover { color: var(--leather); }
+
+  /* Stitched photo frame: the one signature move */
+  .photo { position: relative; margin: 0; background: var(--denim-deep); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo::after {
+    content: ""; position: absolute; inset: 9px;
+    border: 2px dashed var(--stitch);
+    pointer-events: none;
+    border-radius: 2px;
+  }
+  .zoom { all: unset; display: block; cursor: zoom-in; width: 100%; height: 100%; }
+  .zoom:focus-visible { outline: 3px solid var(--leather); outline-offset: 3px; }
+  figcaption { font-size: .95rem; color: var(--ink-soft); padding-top: .45rem; font-style: italic; }
+
+  /* Hero */
+  .hero { background: var(--denim); border-bottom: 3px solid var(--indigo); }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center; padding: clamp(2.5rem, 7vw, 5.5rem) 0;
+  }
+  .hero h1 { font-size: clamp(2.8rem, 7.2vw, 5.6rem); font-weight: 800; }
+  .hero h1 span { color: var(--leather); }
+  .hero .lede { font-size: 1.35rem; margin-top: 1.4rem; color: var(--ink); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 2px dashed var(--indigo); }
+  .facts dt { font-family: var(--head); font-weight: 700; font-size: .95rem; color: var(--leather); }
+  .facts dd { margin: .1rem 0 0; font-size: 1.02rem; line-height: 1.35; }
+  .hero .photo { aspect-ratio: 3 / 4; box-shadow: 10px 10px 0 var(--indigo); }
+
+  /* Sections */
+  section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+  section + section { border-top: 2px dashed var(--denim-deep); }
+  .sec-head { display: grid; grid-template-columns: minmax(180px, 1fr) 3fr; gap: 1rem 3rem; margin-bottom: 2.5rem; }
+  .sec-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; }
+  .sec-head p { margin: 0; color: var(--ink-soft); }
+
+  /* Brief */
+  .needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+  .needs li { background: #fff; border-left: 6px solid var(--leather); padding: 1rem 1.2rem; font-size: 1.08rem; line-height: 1.45; box-shadow: 0 1px 0 var(--denim-deep); }
+  .needs b { font-family: var(--head); display: block; font-size: 1.1rem; margin-bottom: .15rem; }
+
+  /* Inspiration */
+  .mood { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .mood figure { margin: 0; }
+  .mood .photo { aspect-ratio: 4 / 5; }
+  .mood .wide { grid-column: span 2; }
+  .mood .third { grid-column: span 2; }
+  .mood .half { grid-column: span 3; }
+  .mood .half .photo { aspect-ratio: 16 / 10; }
+
+  /* Plan */
+  .plan { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .plan h3 { font-size: 1.5rem; margin-bottom: .6rem; }
+  .materials { list-style: none; margin: 0 0 2rem; padding: 0; }
+  .materials li { padding: .55rem 0; border-bottom: 2px dashed var(--denim-deep); font-size: 1.08rem; }
+  .materials b { font-family: var(--head); font-weight: 700; margin-right: .4rem; }
+  .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .shop .photo { aspect-ratio: 5 / 4; }
+  .shop img { object-fit: contain; background: #fff; }
+  .shop .photo::after { display: none; }
+  .sketch .photo { aspect-ratio: 3 / 4; }
+
+  /* Process */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .step { counter-increment: step; display: grid; grid-template-columns: 4.5rem 1fr; gap: 0 1.5rem; padding-bottom: clamp(2.5rem, 6vw, 4rem); position: relative; }
+  .step::before {
+    content: counter(step);
+    font-family: var(--head); font-weight: 800; font-size: 2rem; line-height: 1;
+    width: 3.2rem; height: 3.2rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--leather); color: #fff;
+    box-shadow: 0 0 0 5px var(--paper), 0 0 0 7px var(--stitch);
+  }
+  .step::after {
+    content: ""; position: absolute; left: 1.6rem; top: 4rem; bottom: .8rem;
+    border-left: 3px dashed var(--lining);
+  }
+  .step:last-child::after { display: none; }
+  .step h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: .2rem 0 .7rem; font-weight: 800; }
+  .step .body { max-width: 100%; }
+  .step .body > p { max-width: 66ch; }
+  .tip { background: var(--denim); border-left: 6px solid var(--indigo); padding: .8rem 1.1rem; font-size: 1.05rem; max-width: 66ch; margin: 0 0 1.2rem; }
+  .tip b { font-family: var(--head); }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .strip.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+  .strip figure { margin: 0; }
+  .strip .photo { aspect-ratio: 3 / 4; }
+
+  /* Reflection */
+  .reflect { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .reflect .photo { aspect-ratio: 3 / 4; box-shadow: -10px 10px 0 var(--lining); }
+  .reflect h3 { font-size: 1.6rem; margin: 1.6rem 0 .5rem; }
+  .reflect h3:first-child { margin-top: 0; }
+
+  /* Goals */
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .goal { background: #fff; padding: 1.5rem; border-top: 8px solid var(--indigo); }
+  .goal.partial { border-top-color: var(--lining); }
+  .goal.met { border-top-color: var(--leather); }
+  .goal h3 { font-size: 1.25rem; line-height: 1.2; margin-bottom: .5rem; }
+  .goal .status { font-family: var(--head); font-weight: 700; font-size: .95rem; color: var(--leather); margin-bottom: .6rem; }
+  .goal p { font-size: 1.05rem; line-height: 1.5; margin: 0; }
+
+  footer { background: var(--indigo); color: var(--denim); padding: 2.5rem 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
+  footer strong { font-family: var(--head); font-size: 1.3rem; color: #fff; }
+  footer a { color: var(--lining); }
+
+  /* Lightbox */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(28,40,66,.88); }
+  dialog img { max-height: 88vh; max-width: 94vw; margin: auto; border: 3px dashed var(--stitch); outline: 8px solid var(--indigo); }
+  dialog p { color: #fff; text-align: center; font-size: 1rem; margin: .8rem auto 0; font-style: italic; }
+  dialog button { all: unset; cursor: pointer; position: absolute; top: -2.2rem; right: 0; color: #fff; font-family: var(--head); font-weight: 700; padding: .2rem .5rem; }
+  dialog button:focus-visible { outline: 3px solid var(--stitch); }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .plan, .reflect { grid-template-columns: 1fr; }
+    .hero .photo { max-width: 420px; }
+    .sec-head { grid-template-columns: 1fr; margin-bottom: 1.8rem; }
+    .mood { grid-template-columns: repeat(2, 1fr); }
+    .mood .wide, .mood .third, .mood .half { grid-column: span 1; }
+    .reflect .photo { max-width: 420px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 1.1rem; }
+    .step { grid-template-columns: 1fr; }
+    .step::before { margin-bottom: .8rem; }
+    .step::after { display: none; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .strip.two { grid-template-columns: repeat(2, 1fr); }
+    .shop { grid-template-columns: 1fr; }
+    .nav ul { gap: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>[Your Name]</strong>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#brief">Brief</a></li>
+        <li><a href="#inspiration">Inspiration</a></li>
+        <li><a href="#plan">Plan</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#goals">Goals</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A cute bag that fits a <span>big laptop</span>.</h1>
+        <p class="lede">I designed and sewed a roomy, padded shoulder bag from reclaimed denim and red leather, with pockets for the things I carry every day.</p>
+        <dl class="facts">
+          <div><dt>Project</dt><dd>Wearable Product Design, final project</dd></div>
+          <div><dt>Materials</dt><dd>Reused denim, cowhide leather, pink lining, batting</dd></div>
+          <div><dt>Tools</dt><dd>Industrial sewing machine, heavy duty hole punch, Simplicity 2396 pattern</dd></div>
+        </dl>
+      </div>
+      <figure class="photo">
+        <button class="zoom" data-caption="Me wearing the finished bag" aria-label="Enlarge photo: wearing the finished bag"><img src="images/final-hero.jpg" alt="The finished denim and red leather bag worn over the shoulder in a makerspace mirror" width="1100" height="1467"></button>
+      </figure>
+    </div>
+  </div>
+
+  <section id="brief">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The brief</h2>
+        <p>Many bags are too small for a large engineering laptop. I wanted one that looks cute, feels comfortable, and still carries a lot. It is for people who have things to do and want to look good doing them.</p>
+      </div>
+      <ul class="needs">
+        <li><b>Fits a big laptop</b>With a padded section to protect it.</li>
+        <li><b>Pockets that work</b>Wallet, lip gloss, charger and water bottle each get a place.</li>
+        <li><b>Phone within reach</b>Easy to grab without holding it the whole time.</li>
+        <li><b>Room to personalize</b>Keychains, and a section for my pin collection.</li>
+        <li><b>Comfortable to carry</b>A shoulder pad so the strap doesn't slip.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="inspiration">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Inspiration</h2>
+        <p>I collected bags with roomy shapes, detailed straps and lots of outside pockets, plus a few practical references for laptop padding and strap comfort.</p>
+      </div>
+      <div class="mood">
+        <figure class="half"><div class="photo"><button class="zoom" data-caption="I like the straps especially"><img src="images/inspo-straps.jpg" alt="Black leather shoulder bag with buckled, studded straps" loading="lazy"></button></div><figcaption>The buckled straps were my favorite detail.</figcaption></figure>
+        <figure class="half"><div class="photo"><button class="zoom" data-caption="Nice outside pockets"><img src="images/inspo-pockets.jpg" alt="Black leather bag with two buckled front pockets" loading="lazy"></button></div><figcaption>Front pockets with buckled flaps.</figcaption></figure>
+        <figure class="third"><div class="photo"><button class="zoom" data-caption="Pocket-covered leather briefcase"><img src="images/inspo-briefcase.jpg" alt="Brown leather bag with many organized pockets for pens and keys" loading="lazy"></button></div><figcaption>Organized pockets for small items.</figcaption></figure>
+        <figure class="third"><div class="photo"><button class="zoom" data-caption="Laptop sleeve padding thickness guide"><img src="images/inspo-laptop-padding.jpg" alt="Laptop bag interior with a guide to padding thickness" loading="lazy"></button></div><figcaption>How thick should laptop padding be?</figcaption></figure>
+        <figure class="third"><div class="photo"><button class="zoom" data-caption="Leather shoulder pad that keeps a strap in place"><img src="images/inspo-strap-pad.jpg" alt="Tan leather strap with a small pad resting on a shoulder" loading="lazy"></button></div><figcaption>A shoulder pad to stop slipping.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The plan</h2>
+        <p>I started with a sketch sized around my laptop (a 13.57 × 9.06 in screen) and a fully leather bag in mind, then looked into the materials it would need.</p>
+      </div>
+      <div class="plan">
+        <div>
+          <h3>Materials I researched</h3>
+          <ul class="materials">
+            <li><b>Outside</b>Cowhide leather, sewn with a leather-point needle</li>
+            <li><b>Padding</b>Foam, maybe memory foam</li>
+            <li><b>Lining</b>Cotton, canvas or suede</li>
+            <li><b>Pocket notions</b>Zippers and snap buttons</li>
+            <li><b>Accessories</b>O, D and rectangle rings for keychains, and a scarf to tie on</li>
+            <li><b>Tools</b>Hole punch and heavy duty scissors</li>
+          </ul>
+          <h3>What I bought</h3>
+          <div class="shop">
+            <figure class="photo"><img src="images/amazon-leather.jpg" alt="Roll of red full grain leather strap" loading="lazy"></figure>
+            <figure class="photo"><img src="images/amazon-buckle.jpg" alt="Brass single prong belt buckle" loading="lazy"></figure>
+          </div>
+          <p style="margin-top:1rem">A red full grain leather strap roll and brass buckles. The leather ended up in the pockets, trim and straps.</p>
+        </div>
+        <figure class="sketch">
+          <div class="photo"><button class="zoom" data-caption="First design sketch with a 16 in height and 20 in width"><img src="images/sketch.jpg" alt="Pencil sketch of a leather bag with two buckled front pockets and strap details" loading="lazy"></button></div>
+          <figcaption>First sketch: about 16 in tall and 20 in wide, with buckled front pockets and side pockets.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Making it</h2>
+        <p>I planned a set of samples, but time constraints pushed me to prototyping early. Then the prototype turned into the final bag.</p>
+      </div>
+      <ol class="steps">
+
+        <li class="step">
+          <div class="body">
+            <h3>A first sample</h3>
+            <p>I tested the original leather, padding and lining together, sewing with a leather-point needle for cleaner stitches. I made this one sample, then went straight to prototyping.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Leather sample"><img src="images/sample-leather.jpg" alt="Small red leather sample" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Padding and lining side of the sample"><img src="images/sample-padding.jpg" alt="Pink padded underside of the sample held in a hand" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Finished sample"><img src="images/sample-pink.jpg" alt="Pink sample piece laid flat" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Scaling up the pattern</h3>
+            <p>I followed the A &amp; B version of Simplicity 2396. I wanted a bigger bag, so I added 1.5 inches on every side, a 3 inch increase overall. That meant drafting on the big brown paper from the other makerspace.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="The Simplicity 2396 pattern"><img src="images/pattern-envelope.jpg" alt="Simplicity 2396 pattern envelope" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Tracing the pattern larger on brown paper"><img src="images/pattern-tracing.jpg" alt="Pattern piece traced larger on brown paper" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Enlarged paper pattern pieces"><img src="images/pattern-pieces.jpg" alt="Enlarged brown paper pattern pieces on a table" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Interfacing and interlining</h3>
+            <p>I had never used either, and the pattern's wording confused me at first. It worked out well, since I wanted padding to protect my laptop and extra structure around the straps anyway.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Padding cut to the shape of the bag"><img src="images/interlining-1.jpg" alt="White padding on top of denim pieces" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Cutting the denim and padding together"><img src="images/interlining-3.jpg" alt="Denim pieces and white padding with scissors" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Padded panels sewn together"><img src="images/interlining-2.jpg" alt="Padded panel being held up" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>The prototype becomes the product</h3>
+            <p>Partway through I realized the prototype was taking a while. So I made it the final bag, using reclaimed denim for the body and bringing the leather and buckles back in as details.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Padded back panel"><img src="images/proto-1.jpg" alt="Padded bag panel with rounded corners" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Padding and denim layers"><img src="images/proto-2.jpg" alt="Padded pieces laid out next to denim" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Denim panels laid out"><img src="images/proto-3.jpg" alt="Denim bag panels laid out on a table" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Leather pockets with buckles</h3>
+            <p>I drew my own paper patterns for the pocket and its flap, then cut them from the red leather. A buckle strap is punched with the heavy duty hole punch and sewn onto the flap.</p>
+            <p class="tip"><b>What went wrong:</b> the regular Bernina stretched the leather, so the thread pulled and the first pocket tilted sideways.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Paper pattern for the pocket"><img src="images/pocket-1.jpg" alt="Paper pocket pattern on denim" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Pocket cut in leather with the flap pattern"><img src="images/pocket-2.jpg" alt="Red leather pocket with paper flap pattern on top" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="First finished pocket"><img src="images/pocket-3.jpg" alt="Red leather pocket with a buckled strap" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Switching to the industrial machine</h3>
+            <p>The industrial machine was hard to thread at first, and it unthreaded unless I left a very long tail. Once I learned it, the rest went much faster. For the second pocket I tilted it on purpose for some symmetry. Then I added a leather accent around the opening.</p>
+            <p class="tip"><b>The fix:</b> the industrial still stretched the leather on the neckline. I sewed from one side to the halfway point, then from the other side to the same point, which made a small "W" where they meet.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Both pockets in place"><img src="images/industrial-1.jpg" alt="Two red leather pockets sewn onto denim" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Adding the leather accent at the opening"><img src="images/industrial-2.jpg" alt="Denim panel with leather accent being added" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Pockets and neckline accent done"><img src="images/industrial-3.jpg" alt="Denim bag with red leather neckline accent and two pockets" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Straps</h3>
+            <p>I cut the rest of the leather roll in half, which made a good strap length with nothing left over. The industrial sewed through the thick leather easily.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Strap ends being attached"><img src="images/straps-1.jpg" alt="Hand holding the open bag while straps are attached" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Straps attached"><img src="images/straps-2.jpg" alt="Bag with red leather straps attached" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Strap length check"><img src="images/straps-3.jpg" alt="Holding the bag up by its two red leather straps" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Lining</h3>
+            <p>This took the longest. I built the lining the same way as the outer bag. The pattern said to sew the right sides together and leave a hole at the bottom to turn it through. I tried my own way first, sewing the lining in with the wrong side out and then with the right side out, but both left raw edges I would have had to finish. In the end I followed the pattern, and the denim body turned through the hole better than I expected.</p>
+            <div class="strip">
+              <figure class="photo"><button class="zoom" data-caption="Lining pieces sewn together"><img src="images/lining-1.jpg" alt="Pink lining laid flat" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Lining shaped like the bag"><img src="images/lining-2.jpg" alt="Pink lining with leather straps behind it" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Lining inside the finished bag"><img src="images/lining-3.jpg" alt="Looking down into the bag with a pink lining" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="body">
+            <h3>Topstitching</h3>
+            <p>Once the lining was in, I topstitched along the opening for a finished edge. I also folded the strap ends over and sewed across the folds to hold them in the right direction.</p>
+            <div class="strip two">
+              <figure class="photo"><button class="zoom" data-caption="Topstitched opening and straps"><img src="images/top-1.jpg" alt="Finished bag hanging by its straps" loading="lazy"></button></figure>
+              <figure class="photo"><button class="zoom" data-caption="Front pockets on the finished bag"><img src="images/top-2.jpg" alt="Finished bag showing two buckled leather pockets" loading="lazy"></button></figure>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Final product and reflection</h2>
+        <p>The bag isn't what I first sketched, but my computer fits, so it met its functional goal.</p>
+      </div>
+      <div class="reflect">
+        <figure class="photo">
+          <button class="zoom" data-caption="The finished bag"><img src="images/final-mirror.jpg" alt="Wearing the finished denim and leather bag with boots" loading="lazy"></button>
+        </figure>
+        <div>
+          <h3>What I'm happy with</h3>
+          <p>I like the mix of leather and denim. It is a clear step up from the denim bag I made last year, and I learned a lot about working with thicker materials, especially by troubleshooting the industrial machine.</p>
+          <h3>What I learned about my process</h3>
+          <p>I tend to jump into projects without much planning. This was my first time following a pattern, and I still struggled to follow its directions because I wanted to do it my own way. After redoing the lining several times, I saw that the "easier" route can cost more time than following the directions the first time.</p>
+          <p>There was a lot of frustration and many setbacks. I took breaks and paced myself to get to the end.</p>
+          <h3>Sustainability</h3>
+          <p>I reused denim for the body of the bag, planned the leather so the strap roll was used up, and built it to last.</p>
+          <h3>If I had more time</h3>
+          <p>I would make a fully leather bag with more accents and notions, like in my first sketch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>My learning goals, looking back</h2>
+        <p>These were my top three goals, in order of importance.</p>
+      </div>
+      <div class="goals">
+        <article class="goal partial">
+          <h3>Turn designs into samples and prototypes, then a final product</h3>
+          <div class="status">Partly achieved</div>
+          <p>I would have liked to test more materials and make more samples. But I started out intending the denim bag to be the prototype, and I did make one successful sample.</p>
+        </article>
+        <article class="goal met">
+          <h3>Work with leather and special equipment</h3>
+          <div class="status">Achieved</div>
+          <p>Even though most of the bag is denim, I learned the industrial machine on the pockets and straps and used the heavy duty hole punch for the buckles. I now feel able to make more leather products.</p>
+        </article>
+        <article class="goal met">
+          <h3>Sew with more precision and patience</h3>
+          <div class="status">Achieved</div>
+          <p>Compared with my first denim bag, this one looks far more polished. The pattern made me plan ahead between steps and understand why each direction made sense.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>[Your Name]</strong>
+    <span>Wearable Product Design &middot; <a href="mailto:you@example.com">you@example.com</a></span>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged photo">
+  <form method="dialog" style="position:relative">
+    <button aria-label="Close photo">Close</button>
+  </form>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+  (function () {
+    var dlg = document.getElementById('lightbox');
+    if (!dlg || !dlg.showModal) return;
+    var img = dlg.querySelector('img');
+    var cap = dlg.querySelector('p');
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.zoom');
+      if (btn) {
+        var src = btn.querySelector('img');
+        img.src = src.currentSrc || src.src;
+        img.alt = src.alt;
+        cap.textContent = btn.getAttribute('data-caption') || '';
+        dlg.showModal();
+      } else if (e.target === dlg) {
+        dlg.close();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
